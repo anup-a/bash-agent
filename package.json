@@ -1,0 +1,13 @@
+{
+  "name": "bash-agent",
+  "private": true,
+  "version": "0.0.1",
+  "description": "A browser-first coding agent built from scratch on the Codex Responses API.",
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./packages/* dev",
+    "test": "pnpm --filter ./packages/* test",
+    "build": "pnpm --filter ./packages/* build"
+  }
+}
