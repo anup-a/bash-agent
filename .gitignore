@@ -11,3 +11,4 @@ auth.json
 *.pem
 .vite/
 coverage/
+docs/raw-responses-events.log
