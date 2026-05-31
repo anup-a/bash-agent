@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"019e7e99-8c19-7840-be0e-a16382cd779f"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"`[features].codex_hooks` is deprecated. Use `[features].hooks` instead. (Enable it with `--enable hooks` or `[features].hooks` in config.toml. See https://developers.openai.com/codex/config-basic#feature-flags for details.)"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"hello"}}
+{"type":"turn.completed","usage":{"input_tokens":24164,"cached_input_tokens":3456,"output_tokens":5,"reasoning_output_tokens":0}}
