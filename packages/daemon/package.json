@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "PORT=4400 tsx watch src/server.ts",
     "whoami": "tsx src/scripts/whoami.ts",
     "test": "vitest run",
     "test:watch": "vitest",

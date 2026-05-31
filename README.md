@@ -23,10 +23,33 @@ Browser (React/TS, SSE)  ⇅  Local daemon (Node/TS, :4400)
 ```
 
 ## Status
-🚧 Early build. See [`docs/plans/`](./docs/plans) for the design and implementation plan, and [`LESSONS/`](./LESSONS) for the learning track.
+🚧 Building in milestones (see [`docs/plans/`](./docs/plans)). Done so far:
+- **M1** auth — reuse + refresh `~/.codex/auth.json`
+- **M2** from-scratch Codex Responses client + SSE parser (live)
+- **M3** agentic loop + 4 sandboxed tools (`run_bash`, `read_file`, `write_file`, `apply_patch`)
+- **M4** browser UI — chat + streaming + tool cards + diffs over SSE
+- next: M5 approval gate + polish
+
+71 unit tests; learning track in [`LESSONS/`](./LESSONS) (00–06).
+
+## Run it
+```bash
+# one-time: install deps in each package
+npm --prefix packages/daemon install
+npm --prefix packages/web install
+
+# terminal 1 — the daemon (reuses your Codex token)
+npm run dev:daemon       # http://localhost:4400
+
+# terminal 2 — the web UI
+npm run dev:web          # http://localhost:5273
+```
+Then open http://localhost:5273 and tell the agent what to do.
+
+Handy scripts: `npm --prefix packages/daemon run whoami` (auth check), `… exec tsx src/scripts/agent-run.ts "<task>"` (headless loop).
 
 ## Requirements
-- Node 20+, pnpm
+- Node 20+
 - The Codex CLI logged in once (`codex login`) so `~/.codex/auth.json` exists.
 
 ## Disclaimer
