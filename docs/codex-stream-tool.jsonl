@@ -1,0 +1,8 @@
+{"type":"thread.started","thread_id":"019e7e9b-6447-7ab2-a0ab-abf271308a7f"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"`[features].codex_hooks` is deprecated. Use `[features].hooks` instead. (Enable it with `--enable hooks` or `[features].hooks` in config.toml. See https://developers.openai.com/codex/config-basic#feature-flags for details.)"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"Running the requested command exactly and stopping after reporting the result."}}
+{"type":"item.started","item":{"id":"item_2","type":"command_execution","command":"/bin/zsh -lc 'echo hi > hello.txt && cat hello.txt'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"/bin/zsh -lc 'echo hi > hello.txt && cat hello.txt'","aggregated_output":"hi\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"hi"}}
+{"type":"turn.completed","usage":{"input_tokens":48450,"cached_input_tokens":40704,"output_tokens":64,"reasoning_output_tokens":0}}
