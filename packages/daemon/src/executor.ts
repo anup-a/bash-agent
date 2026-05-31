@@ -53,7 +53,10 @@ export async function runBash(
 ): Promise<ExecResult> {
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   return new Promise((resolveP) => {
-    const child = spawn("/bin/bash", ["-lc", cmd], { cwd: resolve(workdir) });
+    // NOTE: `-c` only, NOT `-lc`. A login shell (`-l`) sources profile files,
+    // which can hang or block in non-interactive environments (cost us a 30s
+    // timeout on a bare `echo hi`). See LESSON 05.
+    const child = spawn("/bin/bash", ["-c", cmd], { cwd: resolve(workdir) });
     let stdout = "";
     let stderr = "";
     let timedOut = false;

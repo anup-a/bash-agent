@@ -31,6 +31,17 @@ export interface ToolDef {
 export type InputItem =
   | { type: "message"; role: "user" | "assistant"; content: string }
   | {
+      /**
+       * The model's own tool call, echoed back so the backend can match it to
+       * its output. REQUIRED before a function_call_output with the same call_id,
+       * or the backend 400s "No tool call found for function call output".
+       */
+      type: "function_call";
+      call_id: string;
+      name: string;
+      arguments: string;
+    }
+  | {
       type: "function_call_output";
       call_id: string;
       output: string;
@@ -50,7 +61,7 @@ export function toWireInput(items: InputItem[]): unknown[] {
         content: [{ type: "input_text", text: it.content }],
       };
     }
-    return it; // function_call_output already matches the wire shape
+    return it; // function_call / function_call_output already match the wire shape
   });
 }
 

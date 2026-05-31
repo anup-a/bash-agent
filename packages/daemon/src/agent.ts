@@ -98,8 +98,9 @@ export async function* runAgentTurn(
       return;
     }
 
-    // Execute each tool call, recording both the call and the result in the
-    // conversation so the model can see what happened on the next iteration.
+    // Execute each tool call, recording BOTH the model's call and our output in
+    // the conversation. The backend matches them by call_id, so the
+    // function_call item must precede its function_call_output.
     for (const tc of toolCalls) {
       const args = safeParseArgs(tc.arguments);
       yield { kind: "tool_call", callId: tc.callId, name: tc.name, args };
@@ -107,15 +108,17 @@ export async function* runAgentTurn(
       const result = await dispatch(opts.workdir, { name: tc.name, args });
       yield { kind: "tool_result", callId: tc.callId, name: tc.name, result };
 
-      // Append the model's function_call and our output to the conversation.
       input.push({
-        // The model's own call must be echoed back as a function_call item.
-        // codexClient only sends message/function_call_output, so we append a
-        // function_call item shape the backend accepts:
+        type: "function_call",
+        call_id: tc.callId,
+        name: tc.name,
+        arguments: tc.arguments,
+      });
+      input.push({
         type: "function_call_output",
         call_id: tc.callId,
         output: result.output,
-      } as InputItem);
+      });
     }
     // loop again: model now sees the tool outputs
   }
